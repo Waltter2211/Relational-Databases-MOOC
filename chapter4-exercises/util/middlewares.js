@@ -30,6 +30,21 @@ const tokenExtractor = (req, res, next) => {
   next()
 }
 
+const yearValidator = (req, res, next) => {
+  try {
+    const setYear = req.body.yearWritten
+    if (setYear < 1991) {
+      return res.status(401).json({ error: 'year too low' })
+    }
+    if (setYear > new Date().getFullYear()) {
+      return res.status(401).json({ error: 'year too high' })
+    }
+    next()
+  } catch (error) {
+    return res.status(401).json({ error: 'please enter a year' })
+  }
+}
+
 const errorHandler = (error, request, response, next) => {
   console.error(error.name)
 
@@ -63,4 +78,4 @@ const errorHandler = (error, request, response, next) => {
   next(error)
 }
 
-module.exports = { blogFinder, errorHandler, tokenExtractor }
+module.exports = { blogFinder, errorHandler, tokenExtractor, yearValidator }

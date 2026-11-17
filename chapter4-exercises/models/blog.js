@@ -23,6 +23,10 @@ Blog.init({
     likes: {
         type: DataTypes.INTEGER,
         defaultValue: 0
+    },
+    yearWritten: {
+        type: DataTypes.INTEGER,
+        allowNull: false
     }
 }, {
     sequelize,

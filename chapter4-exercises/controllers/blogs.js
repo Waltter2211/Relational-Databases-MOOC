@@ -1,6 +1,6 @@
 const express = require('express')
 const { Blog, User } = require('../models/index')
-const { blogFinder, tokenExtractor } = require('../util/middlewares')
+const { blogFinder, tokenExtractor, yearValidator } = require('../util/middlewares')
 const router = express.Router()
 const { Op } = require('sequelize')
 
@@ -41,9 +41,9 @@ router.get('/', async (req, res) => {
   res.json(blogs)
 })
 
-router.post('/', tokenExtractor, async (req, res, next) => {
+router.post('/', tokenExtractor, yearValidator, async (req, res, next) => {
   try {
-    const blog = await Blog.create({ ...req.body, userId: req.decodedToken.id, date: new Date() })
+    const blog = await Blog.create({ ...req.body,author: req.decodedToken.name, userId: req.decodedToken.id, date: new Date() })
     return res.json(blog)
   } catch (error) {
     next(error)
