@@ -1,5 +1,6 @@
 const router = require('express').Router()
 const { User, Blog, ReadingLists } = require('../models')
+const { tokenExtractor } = require('../util/middlewares')
 
 router.post('/', async (req, res, next) => {
   try {
@@ -18,6 +19,22 @@ router.post('/', async (req, res, next) => {
     const readingList = { userId: user.id, blogId: blog.id }
     const response = await ReadingLists.create(readingList)
     res.json(response)
+  } catch (error) {
+    next(error)
+  }
+})
+
+router.put('/:id', tokenExtractor, async (req, res, next) => {
+  try {
+    const readingList = await ReadingLists.findByPk(req.params.id)
+    if (readingList.userId !== req.decodedToken.id) {
+      const error = new Error()
+      error.name = 'NotCorrectUserForMarkingReadError'
+      throw error
+    }
+    readingList.readState = req.body.read
+    await readingList.save()
+    return res.json({ readState: readingList.readState })
   } catch (error) {
     next(error)
   }

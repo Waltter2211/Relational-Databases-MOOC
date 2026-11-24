@@ -1,5 +1,5 @@
 const Blog = require('./blog')
-const ReadingLists = require('./readingLists')
+const ReadingLists = require('./readingList')
 const User = require('./user')
 
 const syncModels = async () => {

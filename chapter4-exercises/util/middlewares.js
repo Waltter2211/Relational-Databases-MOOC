@@ -79,6 +79,10 @@ const errorHandler = (error, request, response, next) => {
     return response.status(400).send({ error: 'user cannot delete this blog' })
   }
 
+  if (error.name === 'NotCorrectUserForMarkingReadError') {
+    return response.status(400).send({ error: 'user cannot mark this blog as read' })
+  }
+
   next(error)
 }
 

@@ -10,7 +10,7 @@ const usersRouter = require('./controllers/users')
 const loginRouter = require('./controllers/login')
 const authorRouter = require('./controllers/authors')
 const resetRouter = require('./controllers/reset')
-const readingListsRouter = require('./controllers/reading_lists')
+const readingListsRouter = require('./controllers/readingLists')
 const { syncModels } = require('./models')
 
 app.use(express.json())
