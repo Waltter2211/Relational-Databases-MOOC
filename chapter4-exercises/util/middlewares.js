@@ -56,6 +56,10 @@ const errorHandler = (error, request, response, next) => {
     return response.status(404).send({ error: 'blog with this id was not found' })
   }
 
+  if (error.name === 'UserNotFoundError') {
+    return response.status(404).send({ error: 'user with this id was not found' })
+  }
+
   if (error.name === 'SequelizeValidationError') {
     return response.status(400).send({ error: 'blog body has a wrong format' })
   }

@@ -37,12 +37,19 @@ router.put('/:username', async (req, res, next) => {
 
 router.get('/:id', async (req, res) => {
   const user = await User.findByPk(req.params.id, {
-    include: {
+    include: [
+      {
         model: Blog,
+        as: 'marked_blog',
+        through: {
+          attributes: []
+        },
         attributes: {
-            exclude: ['userId']
+          exclude: ['userId', 'createdAt', 'updatedAt']
         }
-    }
+      }
+    ],
+    attributes: ['name', 'username']
   })
   if (user) {
     res.json(user)
