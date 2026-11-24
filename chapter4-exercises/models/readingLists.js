@@ -2,7 +2,7 @@ const { Model, DataTypes } = require('sequelize')
 
 const { sequelize } = require('../util/db')
 
-class ReadingLists extends Model {}
+class ReadingLists extends Model { }
 
 ReadingLists.init({
   id: {

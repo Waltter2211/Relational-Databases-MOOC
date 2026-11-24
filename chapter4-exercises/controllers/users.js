@@ -6,7 +6,7 @@ router.post('/', async (req, res, next) => {
   try {
     const user = await User.create(req.body)
     res.json(user)
-  } catch(error) {
+  } catch (error) {
     error.name = 'UserCreationError'
     next(error)
   }
@@ -15,10 +15,10 @@ router.post('/', async (req, res, next) => {
 router.get('/', async (req, res) => {
   const users = await User.findAll({
     include: {
-        model: Blog,
-        attributes: {
-            exclude: ['userId']
-        }
+      model: Blog,
+      attributes: {
+        exclude: ['userId']
+      }
     }
   })
   res.json(users)

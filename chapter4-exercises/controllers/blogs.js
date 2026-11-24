@@ -43,7 +43,7 @@ router.get('/', async (req, res) => {
 
 router.post('/', tokenExtractor, yearValidator, async (req, res, next) => {
   try {
-    const blog = await Blog.create({ ...req.body,author: req.decodedToken.name, userId: req.decodedToken.id, date: new Date() })
+    const blog = await Blog.create({ ...req.body, author: req.decodedToken.name, userId: req.decodedToken.id, date: new Date() })
     return res.json(blog)
   } catch (error) {
     next(error)
