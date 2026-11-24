@@ -42,7 +42,7 @@ router.get('/:id', async (req, res) => {
         model: Blog,
         as: 'marked_blog',
         through: {
-          attributes: []
+          attributes: ['id', 'readState']
         },
         attributes: {
           exclude: ['userId', 'createdAt', 'updatedAt']
