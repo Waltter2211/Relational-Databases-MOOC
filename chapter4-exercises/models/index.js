@@ -10,8 +10,8 @@ const syncModels = async () => {
 User.hasMany(Blog)
 Blog.belongsTo(User)
 
-User.belongsToMany(Blog, { through: ReadingLists, as: 'reading_users' })
-Blog.belongsToMany(User, { through: ReadingLists, as: 'marked_blog' })
+User.belongsToMany(Blog, { through: ReadingLists, as: 'marked_blog' })
+Blog.belongsToMany(User, { through: ReadingLists, as: 'reading_users' })
 
 module.exports = {
   Blog, User, ReadingLists, syncModels
