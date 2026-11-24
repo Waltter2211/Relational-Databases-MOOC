@@ -1,5 +1,4 @@
 const router = require('express').Router()
-
 const { User, Blog } = require('../models')
 
 router.post('/', async (req, res, next) => {
@@ -36,13 +35,22 @@ router.put('/:username', async (req, res, next) => {
 })
 
 router.get('/:id', async (req, res) => {
+  let where = {}
+
+  if (req.query.read) {
+    where = {
+      readState: req.query.read
+    }
+  }
+
   const user = await User.findByPk(req.params.id, {
     include: [
       {
         model: Blog,
         as: 'marked_blog',
         through: {
-          attributes: ['id', 'readState']
+          attributes: ['id', 'readState'],
+          where,
         },
         attributes: {
           exclude: ['userId', 'createdAt', 'updatedAt']
