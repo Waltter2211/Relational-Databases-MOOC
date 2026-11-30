@@ -2,10 +2,11 @@ const jwt = require('jsonwebtoken')
 const router = require('express').Router()
 
 const { SECRET } = require('../util/config')
-const User = require('../models/user')
+const { User, Session } = require('../models/index')
+const { tokenExtractor } = require('../util/middlewares')
 
-router.post('/', async (request, response) => {
-  const body = request.body
+router.post('/', async (req, res) => {
+  const body = req.body
 
   const user = await User.findOne({
     where: {
@@ -16,7 +17,7 @@ router.post('/', async (request, response) => {
   const passwordCorrect = body.password === user.password
 
   if (!(user && passwordCorrect)) {
-    return response.status(401).json({
+    return res.status(401).json({
       error: 'invalid username or password'
     })
   }
@@ -29,9 +30,26 @@ router.post('/', async (request, response) => {
 
   const token = jwt.sign(userForToken, SECRET)
 
-  response
+  await Session.destroy({
+    where: {
+      userId: user.id
+    }
+  })
+  await Session.create({ token: token, userId: user.id })
+
+  res
     .status(200)
     .send({ token, username: user.username, name: user.name })
+})
+
+router.delete('/logout', tokenExtractor, async (req, res) => {
+  await Session.destroy({
+    where: {
+      userId: req.decodedToken.id
+    }
+  })
+
+  res.send({ message: 'logged out' })
 })
 
 module.exports = router

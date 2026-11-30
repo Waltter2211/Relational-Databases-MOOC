@@ -1,5 +1,5 @@
 const router = require('express').Router()
-const { User, Blog, ReadingLists } = require('../models')
+const { User, Blog, ReadingLists } = require('../models/index')
 const { tokenExtractor } = require('../util/middlewares')
 
 router.post('/', async (req, res, next) => {

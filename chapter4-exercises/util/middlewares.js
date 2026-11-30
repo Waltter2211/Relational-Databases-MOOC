@@ -1,4 +1,4 @@
-const { Blog } = require('../models/index')
+const { Blog, User, Session } = require('../models/index')
 const { SECRET } = require('../util/config')
 const jwt = require('jsonwebtoken')
 
@@ -16,11 +16,25 @@ const blogFinder = async (req, res, next) => {
   }
 }
 
-const tokenExtractor = (req, res, next) => {
+const tokenExtractor = async (req, res, next) => {
   const authorization = req.get('authorization')
   if (authorization && authorization.toLowerCase().startsWith('bearer ')) {
     try {
       req.decodedToken = jwt.verify(authorization.substring(7), SECRET)
+      const token = authorization.substring(7)
+      const validSession = await Session.findOne({
+        where: {
+          token: token,
+          userId: req.decodedToken.id
+        },
+        include: {
+          model: User,
+          attributes: ['disabled']
+        }
+      })
+      if (!validSession || validSession.user.disabled) {
+        return res.status(401).json({ error: 'session is invalid or user is disabled' })
+      }
     } catch {
       return res.status(401).json({ error: 'token invalid' })
     }

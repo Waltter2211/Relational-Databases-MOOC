@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const { sequelize } = require('../util/db')
-const { Blog, User } = require('../models')
+const { Blog, User } = require('../models/index')
 
 router.get('/', async (req, res) => {
   res.status(200).end('toimii')
