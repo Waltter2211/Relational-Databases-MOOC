@@ -23,6 +23,10 @@ app.use('/api/reset', resetRouter)
 app.use('/api/readinglists', readingListsRouter)
 app.use('/api/logout', logoutRouter)
 
+app.get('/', (req, res) => {
+  res.status(200).send('ok')
+})
+
 app.use(errorHandler)
 
 const start = async () => {
