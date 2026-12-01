@@ -20,6 +20,10 @@ app.use('/api/login', loginRouter)
 app.use('/api/authors', authorRouter)
 app.use('/api/reset', resetRouter)
 
+app.get('/', (req, res) => {
+  res.status(200).send('ok')
+})
+
 app.use(errorHandler)
 
 const start = async () => {
