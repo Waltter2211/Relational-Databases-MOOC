@@ -4,7 +4,6 @@ module.exports = {
   up: async ({ context: queryInterface }) => {
     await queryInterface.addColumn('blogs', 'year_written', {
       type: DataTypes.INTEGER,
-      allowNull: false
     })
   },
   down: async ({ context: queryInterface }) => {

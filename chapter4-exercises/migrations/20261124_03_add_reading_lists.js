@@ -18,7 +18,7 @@ module.exports = {
         allowNull: false,
         references: { model: 'blogs', key: 'id' },
       },
-      read_state: {
+      read: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
         defaultValue: false,

@@ -26,7 +26,6 @@ Blog.init({
   },
   yearWritten: {
     type: DataTypes.INTEGER,
-    allowNull: false
   }
 }, {
   sequelize,

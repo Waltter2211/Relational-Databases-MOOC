@@ -3,7 +3,6 @@ const router = require('express').Router()
 
 const { SECRET } = require('../util/config')
 const { User, Session } = require('../models/index')
-const { tokenExtractor } = require('../util/middlewares')
 
 router.post('/', async (req, res) => {
   const body = req.body
@@ -30,26 +29,11 @@ router.post('/', async (req, res) => {
 
   const token = jwt.sign(userForToken, SECRET)
 
-  await Session.destroy({
-    where: {
-      userId: user.id
-    }
-  })
   await Session.create({ token: token, userId: user.id })
 
   res
     .status(200)
     .send({ token, username: user.username, name: user.name })
-})
-
-router.delete('/logout', tokenExtractor, async (req, res) => {
-  await Session.destroy({
-    where: {
-      userId: req.decodedToken.id
-    }
-  })
-
-  res.send({ message: 'logged out' })
 })
 
 module.exports = router

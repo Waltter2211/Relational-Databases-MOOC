@@ -11,7 +11,7 @@ const loginRouter = require('./controllers/login')
 const authorRouter = require('./controllers/authors')
 const resetRouter = require('./controllers/reset')
 const readingListsRouter = require('./controllers/readingLists')
-const { syncModels } = require('./models')
+const logoutRouter = require('./controllers/logout')
 
 app.use(express.json())
 
@@ -21,6 +21,7 @@ app.use('/api/login', loginRouter)
 app.use('/api/authors', authorRouter)
 app.use('/api/reset', resetRouter)
 app.use('/api/readinglists', readingListsRouter)
+app.use('/api/logout', logoutRouter)
 
 app.use(errorHandler)
 

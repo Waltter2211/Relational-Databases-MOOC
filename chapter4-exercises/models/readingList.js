@@ -20,7 +20,7 @@ ReadingLists.init({
     allowNull: false,
     references: { model: 'blogs', key: 'id' },
   },
-  readState: {
+  read: {
     type: DataTypes.BOOLEAN,
     allowNull: false,
     defaultValue: false,
@@ -29,7 +29,7 @@ ReadingLists.init({
   sequelize,
   underscored: true,
   timestamps: false,
-  modelName: 'readingLists'
+  modelName: 'readingList'
 })
 
 module.exports = ReadingLists

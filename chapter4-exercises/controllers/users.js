@@ -39,7 +39,7 @@ router.get('/:id', async (req, res) => {
 
   if (req.query.read) {
     where = {
-      readState: req.query.read
+      read: req.query.read
     }
   }
 
@@ -47,9 +47,9 @@ router.get('/:id', async (req, res) => {
     include: [
       {
         model: Blog,
-        as: 'marked_blog',
+        as: 'readings',
         through: {
-          attributes: ['id', 'readState'],
+          attributes: ['id', 'read'],
           where,
         },
         attributes: {

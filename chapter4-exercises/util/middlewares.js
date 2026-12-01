@@ -66,12 +66,24 @@ const errorHandler = (error, request, response, next) => {
     return response.status(400).send({ error: 'malformatted id' })
   }
 
+  if (error.name === 'BlogIdNotFoundError') {
+    return response.status(400).send({ error: 'blog with this id was not found' })
+  }
+
+  if (error.name === 'UserIdNotFoundError') {
+    return response.status(400).send({ error: 'user with this id was not found' })
+  }
+
   if (error.name === 'BlogNotFoundError') {
-    return response.status(404).send({ error: 'blog with this id was not found' })
+    return response.status(404).send({ error: 'blog was not found' })
   }
 
   if (error.name === 'UserNotFoundError') {
-    return response.status(404).send({ error: 'user with this id was not found' })
+    return response.status(404).send({ error: 'user was not found' })
+  }
+
+  if (error.name === 'BlogAlreadyExistsError') {
+    return response.status(400).send({ error: 'this blog already exists in the reading list' })
   }
 
   if (error.name === 'SequelizeValidationError') {
@@ -89,12 +101,16 @@ const errorHandler = (error, request, response, next) => {
       return response.status(400).send({ error: 'username must be a valid email address' })
   }
 
+  if (error.name === 'ReadingListNotFoundError') {
+    return response.status(404).send({ error: 'reading list was not found' })
+  }
+
   if (error.name === 'NotCorrectUserForDeletionError') {
     return response.status(400).send({ error: 'user cannot delete this blog' })
   }
 
   if (error.name === 'NotCorrectUserForMarkingReadError') {
-    return response.status(400).send({ error: 'user cannot mark this blog as read' })
+    return response.status(401).send({ error: 'user cannot mark this blog as read' })
   }
 
   next(error)
